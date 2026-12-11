@@ -168,10 +168,10 @@ class WebastoEvccCoordinator(PhaseRecoveryMixin, DataUpdateCoordinator[ChargerSn
     ) -> None:
         """Show a Repairs issue (best effort; never affects control)."""
         try:
-            from homeassistant.components import repairs as repairs_mod
+            from homeassistant.helpers import issue_registry as ir
 
-            level = getattr(repairs_mod.IssueSeverity, severity.upper(), None)
-            repairs_mod.async_create_issue(
+            level = getattr(ir.IssueSeverity, severity.upper(), ir.IssueSeverity.WARNING)
+            ir.async_create_issue(
                 self.hass,
                 DOMAIN,
                 f"{self.entry.entry_id}_{issue_id}",
@@ -184,9 +184,9 @@ class WebastoEvccCoordinator(PhaseRecoveryMixin, DataUpdateCoordinator[ChargerSn
 
     async def _clear_repair(self, issue_id: str) -> None:
         try:
-            from homeassistant.components import repairs as repairs_mod
+            from homeassistant.helpers import issue_registry as ir
 
-            repairs_mod.async_delete_issue(
+            ir.async_delete_issue(
                 self.hass, DOMAIN, f"{self.entry.entry_id}_{issue_id}"
             )
         except Exception as err:  # noqa: BLE001 - support UX only
