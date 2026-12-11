@@ -1,0 +1,20 @@
+# HACS action: validates what the Marketplace catalog needs (brand images,
+# manifest keys, hacs.json, repo description, topics, issues, categories).
+# Required for the catalog; must pass without ignore.
+name: HACS validation
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC
+
+jobs:
+  hacs:
+    name: HACS action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration

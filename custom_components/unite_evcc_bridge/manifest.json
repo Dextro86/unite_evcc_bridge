@@ -9,6 +9,9 @@
   "documentation": "https://github.com/Dextro86/unite_evcc_bridge",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "categories": [
+    "energy.ev_charging"
+  ],
   "issue_tracker": "https://github.com/Dextro86/unite_evcc_bridge/issues",
   "requirements": [
     "pymodbus>=3.8"

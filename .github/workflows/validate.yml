@@ -1,0 +1,17 @@
+# hassfest: checks the integration's manifest, translations and file layout.
+# Required for the Marketplace catalog: the run has to pass without ignores.
+name: Validate with hassfest
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+
+jobs:
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
