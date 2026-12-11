@@ -53,15 +53,32 @@ Available in **English and Dutch** — Home Assistant picks the user's language.
   tag) are detected once and then left alone. See
   [Firmware differences](#firmware-differences).
 
+## Which integration?
+
+There are two integrations for this charger, and they are alternatives:
+
+- **Unite EVCC Bridge** (this one) is a thin passthrough: evcc owns the charge
+  logic.
+- **Unite EV Charger** runs its own charge control, including solar and load
+  balancing, and can also run in External mode with evcc.
+
+Install only one of them. The charger accepts a single Modbus master, so running
+both, or this bridge next to evcc's own Modbus charger, breaks both connections.
+
 ## Installation
 
-### HACS
+Home Assistant 2026.11 and later have the Marketplace built in. On older
+versions, install through HACS.
+
+### Marketplace
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Dextro86&repository=unite_evcc_bridge&category=integration)
 
-1. HACS → ⋯ → *Custom repositories* → add this repository as an *Integration*
-   (or use the button above).
-2. Install **Unite EVCC Bridge**, then restart Home Assistant.
+The button opens this repository in your own Home Assistant: the Marketplace on
+2026.11 and later, HACS before that. If your instance does not know this
+repository yet, it offers to add it as a custom repository first.
+
+Install **Unite EVCC Bridge**, then restart Home Assistant.
 
 ### Manual
 
