@@ -1,5 +1,12 @@
 """evcc liveness watchdog.
 
+Mirror note: this file is intentionally identical in two repositories —
+``unite_evcc_bridge/custom_components/unite_evcc_bridge/evcc_watchdog.py`` and
+``unite_ev_charger/custom_components/unite_ev_charger/evcc_watchdog.py``.
+Change both in the same session, tests included. The integration glue differs
+on purpose: the bridge always watches evcc (it is a pure passthrough), the
+charger only in external control mode.
+
 The charger's own failsafe only covers the Home Assistant <-> charger link:
 Home Assistant writes the alive heartbeat on every poll, whether or not evcc
 is still around. If evcc crashes or loses its network, the charger would keep
