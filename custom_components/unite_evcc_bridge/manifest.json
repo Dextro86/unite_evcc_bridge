@@ -1,20 +1,20 @@
 {
   "domain": "unite_evcc_bridge",
   "name": "Unite EVCC Bridge",
+  "after_dependencies": [
+    "mqtt"
+  ],
+  "categories": [
+    "energy.ev_charging"
+  ],
   "codeowners": [
     "@Dextro86"
   ],
   "config_flow": true,
   "dependencies": [],
-  "after_dependencies": [
-    "mqtt"
-  ],
   "documentation": "https://github.com/Dextro86/unite_evcc_bridge",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "categories": [
-    "energy.ev_charging"
-  ],
   "issue_tracker": "https://github.com/Dextro86/unite_evcc_bridge/issues",
   "requirements": [
     "pymodbus>=3.8"
