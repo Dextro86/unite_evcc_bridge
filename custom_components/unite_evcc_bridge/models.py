@@ -50,7 +50,9 @@ class ChargerSnapshot:
 
     @property
     def faulted(self) -> bool:
-        return self.equipment_state == 2 or self.charge_point_state == 5
+        # Register 1000: 5 = Finishing, 8 = Faulted. Checking 5 reported a
+        # completed session as a fault and missed a real Faulted state.
+        return self.equipment_state == 2 or self.charge_point_state == 8
 
     @property
     def iec61851_status(self) -> str:

@@ -261,13 +261,12 @@ class UnitePhpRestClient:
     async def restart_system(self) -> None:
         async with self._new_session() as session:
             token = await self._login_and_token(session)
-            # Hard reset: restarts immediately regardless of state, matching the
-            # JSON API's restart-system so the button behaves the same on every
-            # firmware. Form POST to index_main.php with the CSRF token and the
-            # submit button's default value "Submit Query" (an empty value is
-            # ignored). The soft-reset variant ("button_soft_reset") was HAR-
-            # verified; button_hard_reset is by analogy and still needs a live
-            # check on a webconfig (Ethernet) charger.
+            # Hard reset: restarts immediately regardless of state, like the JSON
+            # API's restart-system. Form POST to index_main.php with the CSRF
+            # token and the submit button's default value "Submit Query" (an
+            # empty value is ignored). Verified on a Webasto Unite with firmware
+            # 3.187.0: the charger really reset and its web UI, Modbus and the
+            # integration came back by themselves.
             form = {"token": token, "button_hard_reset": "Submit Query"}
             try:
                 async with session.post(f"{self._base}/index_main.php", data=form, allow_redirects=False) as r:

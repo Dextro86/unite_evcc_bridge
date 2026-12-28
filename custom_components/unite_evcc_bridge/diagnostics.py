@@ -7,9 +7,10 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
+from homeassistant.loader import async_get_integration
 
 from . import control as ctrl
-from .const import CONF_REST_PASSWORD, CONF_REST_USERNAME, DOMAIN, integration_version
+from .const import CONF_REST_PASSWORD, CONF_REST_USERNAME, DOMAIN
 from .coordinator import WebastoEvccCoordinator
 
 
@@ -37,8 +38,9 @@ async def async_get_config_entry_diagnostics(
     entry: ConfigEntry,
 ) -> dict[str, Any]:
     coordinator: WebastoEvccCoordinator | None = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    integration = await async_get_integration(hass, DOMAIN)
     diagnostics: dict[str, Any] = {
-        "integration_version": integration_version(),
+        "integration_version": integration.version,
         "entry": {
             "domain": entry.domain,
             "title": entry.title,

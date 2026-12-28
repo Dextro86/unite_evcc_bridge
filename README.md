@@ -257,10 +257,12 @@ the JSON API is present but has no restart endpoint on that firmware, it
 automatically falls back to the webconfig reset — so it works across Unite
 variants.
 
-It performs a **hard reset** (restart immediately, regardless of state) on every
-firmware, which **interrupts an active charging session** — it's a deliberate
-manual action. When web UI restart is enabled, Home Assistant tests the web UI
-login before saving the option.
+It performs a **hard reset** (restart immediately, regardless of state), which
+**interrupts an active charging session** — it's a deliberate manual action. The
+webconfig hard reset was verified on a Webasto Unite with firmware 3.187.0: the
+charger restarted and came back on its own, and the web UI, Modbus and the
+integration reconnected without intervention. When web UI restart is enabled,
+Home Assistant tests the web UI login before saving the option.
 
 It is **opt-in**: enable it under *Settings → Web UI* and enter the web-UI
 username (usually `admin`) and password; only then does the **Restart** button

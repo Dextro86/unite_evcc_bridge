@@ -83,6 +83,17 @@ def test_derive_state_priority() -> None:
     assert derive_state(**{**base, "vehicle_connected": False, "charging": False}) == "idle"
 
 
+def test_finishing_is_not_a_fault() -> None:
+    # Register 1000: 5 = Finishing (end of a normal session), not a fault.
+    snap = ChargerSnapshot(available=True, charge_point_state=5)
+    assert snap.faulted is False
+
+
+def test_faulted_state_8_is_detected_without_equipment_fault() -> None:
+    snap = ChargerSnapshot(available=True, charge_point_state=8, equipment_state=1)
+    assert snap.faulted is True
+
+
 def test_phase_mismatch_detects_3p_requested_but_measured_1p() -> None:
     data = ChargerSnapshot(
         available=True,

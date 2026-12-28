@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 from types import SimpleNamespace
 
-from custom_components.unite_evcc_bridge.const import integration_version
 from custom_components.unite_evcc_bridge.eventlog import MAX_EVENTS, EventLog
 from custom_components.unite_evcc_bridge.modbus import WebastoBridgeClient
 from custom_components.unite_evcc_bridge.registers import FIRMWARE_VERSION, decode_modbus_string
@@ -50,11 +49,6 @@ def test_eventlog_phase_events_survive_system_flood() -> None:
     assert "405_write" in kinds
     # System bucket keeps only its own newest.
     assert len(log) == 1 + MAX_EVENTS
-
-
-# --- integration version (diagnostics content) ------------------------------
-def test_integration_version_reads_manifest() -> None:
-    assert integration_version() == "0.2.4"
 
 
 # --- firmware register + tolerant decoding ----------------------------------
